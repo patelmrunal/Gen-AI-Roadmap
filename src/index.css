@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  /* Ink logbook palette */
+  --color-ink-950: #0B121C;
+  --color-ink-900: #0F1620;
+  --color-ink-800: #172033;
+  --color-ink-700: #1F2A40;
+  --color-ink-600: #2A3548;
+  --color-ink-500: #3D4A63;
+  --color-paper-100: #E8EAED;
+  --color-paper-300: #B8C0CE;
+  --color-paper-500: #8993A6;
+
+  --color-amber-400: #F2A93B;
+  --color-amber-500: #E0932A;
+  --color-teal-400: #4FD1C5;
+  --color-teal-500: #33B3A6;
+  --color-rose-400: #E0717A;
+
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Menlo", monospace;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-ink-950);
+  color: var(--color-paper-100);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-amber-400);
+  color: var(--color-ink-950);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-600) transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-amber-400);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
