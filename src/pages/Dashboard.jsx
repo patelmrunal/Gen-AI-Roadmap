@@ -123,6 +123,7 @@ export default function Dashboard() {
                   min="0"
                   value={todayLog.dsa_minutes}
                   onChange={(e) => setTodayLog((p) => ({ ...p, dsa_minutes: Number(e.target.value) }))}
+                  onFocus={(e) => e.target.select()}
                   onBlur={() => saveTodayLog({})}
                   className="w-full bg-ink-800 border border-ink-600 rounded-lg px-3 py-2 text-paper-100 focus:border-amber-400 outline-none"
                 />
@@ -136,6 +137,7 @@ export default function Dashboard() {
                   min="0"
                   value={todayLog.interview_prep_minutes}
                   onChange={(e) => setTodayLog((p) => ({ ...p, interview_prep_minutes: Number(e.target.value) }))}
+                  onFocus={(e) => e.target.select()}
                   onBlur={() => saveTodayLog({})}
                   className="w-full bg-ink-800 border border-ink-600 rounded-lg px-3 py-2 text-paper-100 focus:border-amber-400 outline-none"
                 />

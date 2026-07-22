@@ -193,6 +193,7 @@ export default function VideoManager({ phaseId }) {
                       min="0"
                       value={v.minutes_watched}
                       onChange={(e) => updateVideo(v.id, { minutes_watched: Number(e.target.value) })}
+                      onFocus={(e) => e.target.select()}
                       className="w-16 bg-ink-800 border border-ink-600 rounded px-2 py-1 text-paper-100 focus:border-amber-400 outline-none"
                     />
                   </label>
