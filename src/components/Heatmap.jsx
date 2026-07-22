@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { lastNDays, isSunday } from '../utils/dateHelpers'
 
 // logsByDate: { [isoDate]: { is_rest_day, dsa_minutes, interview_prep_minutes, summary } }
+// Note: interview_prep_minutes now holds YouTube watch *hours* (column kept as-is to avoid a schema change).
 export default function Heatmap({ logsByDate, days = 105 }) {
   const dates = useMemo(() => lastNDays(days), [days])
 
@@ -23,7 +24,7 @@ export default function Heatmap({ logsByDate, days = 105 }) {
     const log = logsByDate[date]
     if (!log) return { level: 0, rest: false }
     if (log.is_rest_day) return { level: -1, rest: true }
-    const minutes = (log.dsa_minutes ?? 0) + (log.interview_prep_minutes ?? 0) + (log.summary ? 20 : 0)
+    const minutes = (log.dsa_minutes ?? 0) + (log.interview_prep_minutes ?? 0) * 60 + (log.summary ? 20 : 0)
     if (minutes === 0) return { level: 0, rest: false }
     if (minutes < 30) return { level: 1, rest: false }
     if (minutes < 60) return { level: 2, rest: false }

@@ -130,11 +130,12 @@ export default function Dashboard() {
               </div>
               <div>
                 <label className="block text-xs font-mono uppercase tracking-wide text-paper-500 mb-1.5">
-                  Interview prep minutes
+                  YouTube video watch hours
                 </label>
                 <input
                   type="number"
                   min="0"
+                  step="0.5"
                   value={todayLog.interview_prep_minutes}
                   onChange={(e) => setTodayLog((p) => ({ ...p, interview_prep_minutes: Number(e.target.value) }))}
                   onFocus={(e) => e.target.select()}

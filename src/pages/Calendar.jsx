@@ -136,7 +136,7 @@ export default function CalendarPage() {
             <div className="space-y-2 text-sm mb-4">
               <p className="text-paper-300">
                 <span className="font-mono text-paper-500">DSA:</span> {selectedLog.dsa_minutes ?? 0}m ·{' '}
-                <span className="font-mono text-paper-500">Interview:</span> {selectedLog.interview_prep_minutes ?? 0}m
+                <span className="font-mono text-paper-500">YouTube:</span> {selectedLog.interview_prep_minutes ?? 0}h
               </p>
               {selectedLog.summary && <p className="text-paper-300 leading-relaxed">{selectedLog.summary}</p>}
             </div>
