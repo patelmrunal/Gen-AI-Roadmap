@@ -15,9 +15,22 @@ export function extractYouTubeId(url) {
 }
 
 export function youtubeThumbnail(videoId) {
-  return `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`
+  return `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
 }
 
 export function youtubeEmbedUrl(videoId) {
   return `https://www.youtube.com/embed/${videoId}`
+}
+
+// Uses YouTube's public oEmbed endpoint (no API key needed) to fetch the
+// real video title so users don't have to type it in by hand.
+export async function fetchYouTubeTitle(url) {
+  try {
+    const res = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`)
+    if (!res.ok) return null
+    const data = await res.json()
+    return data.title ?? null
+  } catch {
+    return null
+  }
 }

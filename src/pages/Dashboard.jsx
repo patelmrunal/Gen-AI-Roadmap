@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext'
 import { useCurriculum } from '../context/CurriculumContext'
 import { todayISO, formatHuman, isSunday, lastNDays } from '../utils/dateHelpers'
 import Heatmap from '../components/Heatmap'
+import IconBadge from '../components/IconBadge'
 
 export default function Dashboard() {
   const { user, profile } = useAuth()
@@ -90,10 +91,10 @@ export default function Dashboard() {
       </div>
 
       {/* Today's log */}
-      <section className="bg-ink-900 border border-ink-700 rounded-xl p-6">
+      <section className="card-surface rounded-2xl p-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="font-display text-base font-semibold text-paper-100 flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-amber-400" strokeWidth={1.75} />
+          <h2 className="font-display text-base font-semibold text-paper-100 flex items-center gap-2.5">
+            <IconBadge icon={Sparkles} color="amber" />
             Today's log
           </h2>
           <label className="flex items-center gap-2 text-sm text-paper-300 cursor-pointer">
@@ -112,7 +113,7 @@ export default function Dashboard() {
           <p className="text-sm text-paper-500 italic">Resting today — no pressure to log anything else. See you tomorrow.</p>
         ) : (
           <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-mono uppercase tracking-wide text-paper-500 mb-1.5">
                   DSA minutes
@@ -161,16 +162,16 @@ export default function Dashboard() {
       </section>
 
       {/* Heatmap */}
-      <section className="bg-ink-900 border border-ink-700 rounded-xl p-6">
+      <section className="card-surface rounded-2xl p-6">
         <h2 className="font-display text-base font-semibold text-paper-100 mb-4">Consistency, last 15 weeks</h2>
         <Heatmap logsByDate={logsByDate} />
       </section>
 
       <div className="grid md:grid-cols-2 gap-6">
         {/* Current phase focus */}
-        <section className="bg-ink-900 border border-ink-700 rounded-xl p-6">
-          <h2 className="font-display text-base font-semibold text-paper-100 mb-1 flex items-center gap-2">
-            <ListChecks className="w-4 h-4 text-amber-400" strokeWidth={1.75} />
+        <section className="card-surface rounded-2xl p-6">
+          <h2 className="font-display text-base font-semibold text-paper-100 mb-1 flex items-center gap-2.5">
+            <IconBadge icon={ListChecks} color="amber" />
             Current focus
           </h2>
           {currentPhase && (
@@ -207,9 +208,9 @@ export default function Dashboard() {
         </section>
 
         {/* Recent videos */}
-        <section className="bg-ink-900 border border-ink-700 rounded-xl p-6">
-          <h2 className="font-display text-base font-semibold text-paper-100 mb-4 flex items-center gap-2">
-            <Video className="w-4 h-4 text-amber-400" strokeWidth={1.75} />
+        <section className="card-surface rounded-2xl p-6">
+          <h2 className="font-display text-base font-semibold text-paper-100 mb-4 flex items-center gap-2.5">
+            <IconBadge icon={Video} color="teal" />
             Recently watched
           </h2>
           {recentVideos.length === 0 ? (
@@ -219,8 +220,8 @@ export default function Dashboard() {
           ) : (
             <ul className="space-y-3">
               {recentVideos.map((v) => (
-                <li key={v.id} className="flex items-center justify-between text-sm">
-                  <span className="text-paper-300 truncate pr-3">{v.title}</span>
+                <li key={v.id} className="flex items-center justify-between text-sm gap-2">
+                  <span className="text-paper-300 truncate min-w-0 pr-1">{v.title}</span>
                   <span className="font-mono text-xs text-paper-500 shrink-0">
                     {v.completed ? 'done' : `${v.minutes_watched}m`}
                   </span>

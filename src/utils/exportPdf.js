@@ -17,7 +17,7 @@ export function generateJourneyPdf({ displayName, phases, phaseProgress, overall
   doc.setTextColor(...AMBER)
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(20)
-  doc.text('Waypoint', margin, 42)
+  doc.text('Way to Heaven', margin, 42)
   doc.setTextColor(230, 232, 237)
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(11)
@@ -95,7 +95,7 @@ export function generateJourneyPdf({ displayName, phases, phaseProgress, overall
     doc.addPage()
     y = 56
   }
-  doc.text('Built with Waypoint — a personal tracker for the GenAI Engineer roadmap.', margin, y)
+  doc.text('Built with Way to Heaven — a personal tracker for the GenAI Engineer roadmap.', margin, y)
 
-  doc.save(`waypoint-journey-${new Date().toISOString().slice(0, 10)}.pdf`)
+  doc.save(`way-to-heaven-journey-${new Date().toISOString().slice(0, 10)}.pdf`)
 }

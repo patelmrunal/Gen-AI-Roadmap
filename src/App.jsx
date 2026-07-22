@@ -24,7 +24,7 @@ function AppShell() {
 function MissingEnvNotice() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-ink-950 px-6">
-      <div className="max-w-md bg-ink-900 border border-ink-700 rounded-xl p-6">
+      <div className="max-w-md card-surface rounded-2xl p-6">
         <h1 className="font-display text-lg font-semibold text-paper-100 mb-2">Supabase isn't configured yet</h1>
         <p className="text-sm text-paper-300 leading-relaxed">
           Copy <code className="font-mono text-amber-400">.env.example</code> to{' '}

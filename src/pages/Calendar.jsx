@@ -58,7 +58,7 @@ export default function CalendarPage() {
       <h1 className="font-display text-2xl font-semibold text-paper-100 mb-6">Calendar</h1>
 
       <div className="grid lg:grid-cols-[1fr_320px] gap-6">
-        <div className="bg-ink-900 border border-ink-700 rounded-xl p-6">
+        <div className="card-surface rounded-2xl p-6">
           <div className="flex items-center justify-between mb-5">
             <button
               onClick={() => setCursor((c) => (c.month === 0 ? { year: c.year - 1, month: 11 } : { ...c, month: c.month - 1 }))}
@@ -115,7 +115,7 @@ export default function CalendarPage() {
         </div>
 
         {/* Selected day panel */}
-        <div className="bg-ink-900 border border-ink-700 rounded-xl p-5">
+        <div className="card-surface rounded-2xl p-5">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-display text-sm font-semibold text-paper-100">
               {new Date(selected + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}

@@ -30,9 +30,9 @@ export default function PhaseDetail() {
       </Link>
 
       <div className="flex items-start justify-between gap-4 mb-1">
-        <h1 className="font-display text-2xl font-semibold text-paper-100 flex items-center gap-2">
+        <h1 className="font-display text-2xl font-semibold text-paper-100 flex items-center gap-2 min-w-0 break-words">
           Phase {phase.number} · {phase.title}
-          {phase.is_critical && <Flame className="w-5 h-5 text-rose-400" strokeWidth={2} />}
+          {phase.is_critical && <Flame className="w-5 h-5 text-rose-400 shrink-0" strokeWidth={2} />}
         </h1>
         <span className="font-mono text-sm text-amber-400 shrink-0">{phaseProgress[phase.id] ?? 0}%</span>
       </div>

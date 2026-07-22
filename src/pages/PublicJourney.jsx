@@ -103,24 +103,24 @@ export default function PublicJourney() {
       <div className="max-w-3xl mx-auto px-6 py-12">
         <div className="flex items-center gap-2.5 mb-1">
           <Compass className="w-5 h-5 text-amber-400" strokeWidth={1.75} />
-          <span className="font-display text-sm font-semibold text-paper-500">Waypoint · Public journey</span>
+          <span className="font-display text-sm font-semibold text-paper-500">Way to Heaven · Public journey</span>
         </div>
         <h1 className="font-display text-3xl font-semibold text-paper-100 mt-3">{state.displayName}'s GenAI Engineer roadmap</h1>
         <p className="text-paper-300 mt-2">{state.overall}% through the full 10-phase roadmap.</p>
 
-        <div className="grid grid-cols-3 gap-4 mt-8">
-          <div className="bg-ink-900 border border-ink-700 rounded-xl p-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+          <div className="card-surface rounded-2xl p-4">
             <p className="font-display text-2xl font-semibold text-amber-400">{state.overall}%</p>
             <p className="text-xs text-paper-500 mt-1">Overall progress</p>
           </div>
-          <div className="bg-ink-900 border border-ink-700 rounded-xl p-4">
+          <div className="card-surface rounded-2xl p-4">
             <p className="font-display text-2xl font-semibold text-teal-400 flex items-center gap-1.5">
               <Video className="w-4 h-4" strokeWidth={2} />
               {completedVideos}
             </p>
             <p className="text-xs text-paper-500 mt-1">Videos completed</p>
           </div>
-          <div className="bg-ink-900 border border-ink-700 rounded-xl p-4">
+          <div className="card-surface rounded-2xl p-4">
             <p className="font-display text-2xl font-semibold text-paper-100 flex items-center gap-1.5">
               <MessagesSquare className="w-4 h-4" strokeWidth={2} />
               {state.interviewCount}
@@ -129,14 +129,14 @@ export default function PublicJourney() {
           </div>
         </div>
 
-        <section className="bg-ink-900 border border-ink-700 rounded-xl p-6 mt-6">
+        <section className="card-surface rounded-2xl p-6 mt-6">
           <h2 className="font-display text-base font-semibold text-paper-100 mb-4">Consistency, last 15 weeks</h2>
           <Heatmap logsByDate={state.logsByDate} />
         </section>
 
         <section className="mt-6 space-y-3">
           {state.phases.map((phase) => (
-            <div key={phase.id} className="bg-ink-900 border border-ink-700 rounded-xl p-5">
+            <div key={phase.id} className="card-surface rounded-2xl p-5">
               <div className="flex items-center justify-between mb-2">
                 <p className="text-sm font-medium text-paper-100 flex items-center gap-1.5">
                   {phase.number}. {phase.title}
@@ -154,7 +154,7 @@ export default function PublicJourney() {
           ))}
         </section>
 
-        <p className="text-center text-xs text-paper-500 font-mono mt-10">Built with Waypoint</p>
+        <p className="text-center text-xs text-paper-500 font-mono mt-10">Built with Way to Heaven</p>
       </div>
     </div>
   )

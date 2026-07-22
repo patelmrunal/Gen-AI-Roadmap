@@ -27,10 +27,10 @@ export default function Login() {
       <div className="w-full max-w-sm">
         <div className="flex items-center gap-2.5 mb-10 justify-center">
           <Compass className="w-6 h-6 text-amber-400" strokeWidth={1.75} />
-          <span className="font-display text-lg font-semibold tracking-tight text-paper-100">Waypoint</span>
+          <span className="font-display text-lg font-semibold tracking-tight text-paper-100">Way to Heaven</span>
         </div>
 
-        <div className="bg-ink-900 border border-ink-700 rounded-xl p-7">
+        <div className="card-surface rounded-2xl p-7">
           <h1 className="font-display text-xl font-semibold text-paper-100 mb-1">Welcome back</h1>
           <p className="text-sm text-paper-500 mb-6">This tracker is invite-only. Use the credentials you were given.</p>
 
@@ -67,7 +67,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={busy}
-              className="w-full bg-amber-400 hover:bg-amber-500 disabled:opacity-60 text-ink-950 font-medium rounded-lg py-2.5 transition-colors"
+              className="w-full bg-amber-400 hover:bg-amber-500 active:scale-[0.98] disabled:opacity-60 disabled:active:scale-100 text-ink-950 font-medium rounded-lg py-2.5 transition-all"
             >
               {busy ? 'Signing in…' : 'Sign in'}
             </button>
